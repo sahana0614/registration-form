@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Registration form</title>
+<meta name="claude:search" content="A registration form where a person enters their personal and contact details (name, email, phone, date of birth, city, country), adds optional notes, accepts consent and submits. It has no username or password. Shows inline validation and a confirmation summary after submitting.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef2f1;--panel:#14323a;--panel-ink:#e6f2f0;--surface:#ffffff;--ink:#14232b;--muted:#566a70;--line:#c5d2d0;--accent:#0f6e7a;--accent-ink:#ffffff;--err:#b3261e;--ok:#1f7a45;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1719;--panel:#0a2229;--panel-ink:#d6ebe8;--surface:#16262a;--ink:#e8f1f0;--muted:#9bb2b6;--line:#2f4448;--accent:#4fc0cf;--accent-ink:#06191c;--err:#ff8a80;--ok:#6fd49a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1719;--panel:#0a2229;--panel-ink:#d6ebe8;--surface:#16262a;--ink:#e8f1f0;--muted:#9bb2b6;--line:#2f4448;--accent:#4fc0cf;--accent-ink:#06191c;--err:#ff8a80;--ok:#6fd49a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+aside{background:var(--panel);color:var(--panel-ink);padding:56px 48px;display:flex;flex-direction:column;justify-content:flex-end}
+aside h1{font-size:clamp(2rem,3.6vw,3rem);line-height:1.1;font-weight:800;margin:0 0 16px;letter-spacing:-.02em}
+aside p{margin:0;max-width:34ch;opacity:.85}
+main{padding:48px 24px;display:flex;align-items:center;justify-content:center}
+.card{width:100%;max-width:480px}
+h2{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{margin:0 0 28px;color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:6px}
+.opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:8px;padding:11px 12px}
+textarea{resize:vertical;min-height:84px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[aria-invalid=true]{border-color:var(--err)}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em;margin:4px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem}
+.check input{margin-top:4px;accent-color:var(--accent)}
+.check label{font-weight:400;margin:0}
+.submit{width:100%;margin-top:20px;font:inherit;font-weight:800;background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:14px;cursor:pointer}
+.submit:hover{filter:brightness(1.08)}
+.done .tick{width:48px;height:48px;border-radius:50%;background:var(--ok);color:var(--surface);display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
+.done dl{margin:20px 0;padding:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:8px}
+.done dt{font-size:.8rem;color:var(--muted)}
+.done dd{margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.done dd:last-child{margin-bottom:0}
+.ghost{font:inherit;font-weight:600;background:none;color:var(--accent);border:1.5px solid var(--accent);border-radius:8px;padding:10px 16px;cursor:pointer}
+[hidden]{display:none!important}
+@media (max-width:760px){body{grid-template-columns:1fr}aside{padding:32px 24px}main{padding:32px 20px}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>Register your details.</h1>
+  <p>Fill in the form once and we’ll confirm your registration straight away.</p>
+</aside>
+<main>
+  <div class="card">
+    <form id="f" novalidate>
+      <h2>Registration form</h2>
+      <p class="sub">Fields marked optional can be left blank.</p>
+
+      <div class="row">
+        <div class="field">
+          <label for="first">First name</label>
+          <input id="first" type="text" autocomplete="given-name">
+          <p class="err" id="first-e" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="last">Last name</label>
+          <input id="last" type="text" autocomplete="family-name">
+          <p class="err" id="last-e" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email address</label>
+        <input id="email" type="email" autocomplete="email">
+        <p class="err" id="email-e" aria-live="polite"></p>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input id="phone" type="tel" autocomplete="tel">
+          <p class="err" id="phone-e" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="dob">Date of birth</label>
+          <input id="dob" type="date" autocomplete="bday">
+          <p class="err" id="dob-e" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label for="city">City</label>
+          <input id="city" type="text" autocomplete="address-level2">
+          <p class="err" id="city-e" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="country">Country</label>
+          <select id="country" autocomplete="country-name">
+            <option value="">Select a country</option>
+            <option>India</option><option>United States</option><option>United Kingdom</option>
+            <option>Canada</option><option>Australia</option><option>Germany</option>
+            <option>France</option><option>Singapore</option><option>United Arab Emirates</option>
+            <option>Other</option>
+          </select>
+          <p class="err" id="country-e" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">Anything else we should know? <span class="opt">(optional)</span></label>
+        <textarea id="notes"></textarea>
+      </div>
+
+      <div class="check">
+        <input id="consent" type="checkbox">
+        <label for="consent">I confirm the details above are correct and agree to be contacted about my registration.</label>
+      </div>
+      <p class="err" id="consent-e" aria-live="polite"></p>
+
+      <button class="submit" type="submit">Submit registration</button>
+    </form>
+
+    <section class="done" id="done" hidden aria-live="polite">
+      <div class="tick" aria-hidden="true">✓</div>
+      <h2>Registration submitted</h2>
+      <p class="sub" style="margin-bottom:0">Thanks, <span id="d-first"></span>. Here’s what we received.</p>
+      <dl id="summary"></dl>
+      <button class="ghost" id="again" type="button">Submit another registration</button>
+    </section>
+  </div>
+</main>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var f=$("f");
+  var fields=["first","last","email","phone","dob","city","country","consent"];
+  var labels={first:"First name",last:"Last name",email:"Email",phone:"Phone",dob:"Date of birth",city:"City",country:"Country",notes:"Notes"};
+
+  function check(id){
+    var el=$(id),v=el.value.trim(),m="";
+    if(id==="first"&&v.length<1)m="Enter your first name.";
+    if(id==="last"&&v.length<1)m="Enter your last name.";
+    if(id==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))m="Enter a valid email address, like name@example.com.";
+    if(id==="phone"&&!(/^[+\d][\d\s\-()]{6,17}$/.test(v)&&v.replace(/\D/g,"").length>=7))m="Enter a valid phone number, with 7 or more digits.";
+    if(id==="dob"){
+      if(!v)m="Enter your date of birth.";
+      else if(new Date(v)>new Date())m="Date of birth can’t be in the future.";
+    }
+    if(id==="city"&&v.length<2)m="Enter your city.";
+    if(id==="country"&&!v)m="Select your country.";
+    if(id==="consent"&&!el.checked)m="Confirm your details to submit the registration.";
+    $(id+"-e").textContent=m;
+    el.setAttribute("aria-invalid",m?"true":"false");
+    return !m;
+  }
+  fields.forEach(function(id){
+    var el=$(id);
+    el.addEventListener("blur",function(){if(el.value||id==="consent")check(id)});
+    el.addEventListener("input",function(){if($(id+"-e").textContent)check(id)});
+    el.addEventListener("change",function(){if($(id+"-e").textContent)check(id)});
+  });
+
+  function row(k,v){
+    var dt=document.createElement("dt"),dd=document.createElement("dd");
+    dt.textContent=k;dd.textContent=v;
+    $("summary").appendChild(dt);$("summary").appendChild(dd);
+  }
+
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var bad=null;
+    fields.forEach(function(id){if(!check(id)&&!bad)bad=id});
+    if(bad){$(bad).focus();return}
+    $("summary").textContent="";
+    row("Name",$("first").value.trim()+" "+$("last").value.trim());
+    row(labels.email,$("email").value.trim());
+    row(labels.phone,$("phone").value.trim());
+    row(labels.dob,$("dob").value);
+    row("Location",$("city").value.trim()+", "+$("country").value);
+    if($("notes").value.trim())row(labels.notes,$("notes").value.trim());
+    $("d-first").textContent=$("first").value.trim();
+    f.hidden=true;$("done").hidden=false;
+  });
+
+  $("again").addEventListener("click",function(){
+    f.reset();
+    fields.forEach(function(id){$(id+"-e").textContent="";$(id).setAttribute("aria-invalid","false")});
+    $("done").hidden=true;f.hidden=false;$("first").focus();
+  });
+})();
+</script>
+</body>
+</html>
